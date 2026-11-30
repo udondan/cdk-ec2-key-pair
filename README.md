@@ -244,6 +244,10 @@ const trustedKeyGroupForCF = new cloudfront.KeyGroup(
 );
 ```
 
+## Security and contributing
+
+Report vulnerabilities as described in [SECURITY.md](https://github.com/udondan/cdk-ec2-key-pair/blob/main/SECURITY.md). [CONTRIBUTING.md](https://github.com/udondan/cdk-ec2-key-pair/blob/main/CONTRIBUTING.md) describes the setup, the tests and the rules for commits.
+
 ## Disclaimer
 
 This is an unofficial, independent open-source project and is not affiliated with, funded or endorsed by Amazon Web Services, Inc. or its affiliates. AWS, AWS CDK, Amazon EC2 and the names of other AWS services are trademarks of Amazon.com, Inc. or its affiliates. The names are used only to describe compatibility. Use at your own risk: the construct creates and deletes key pairs and the secrets that hold their keys.

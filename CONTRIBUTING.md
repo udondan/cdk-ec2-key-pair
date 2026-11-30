@@ -1,0 +1,78 @@
+# Contributing
+
+## Setup
+
+Node and Bun are pinned in `mise.toml`, as are the workflow linters (actionlint, shellcheck, zizmor). Bun is the package manager. Node still runs jsii, vitest, the CDK CLI and the Lambda function, and npm is only used for `npm pack` and `npm publish`.
+
+```sh
+mise install
+make install   # bun install --frozen-lockfile
+```
+
+The root package and the CDK app in `test/` (a Bun workspace) share the root `bun.lock`. `make install-root` installs only the dependencies of the root package, which is enough for the unit tests.
+
+`lambda/` is not part of the workspace. It has its own `bun.lock`, and `lambda/build` installs its dependencies into `lambda/node_modules` and zips them with the compiled code into `lambda/code.zip`, which ships in the package. It uses `tsc` of the root package, so run `make install` first. It takes the time of the last commit of the Lambda as file time, so it needs the full git history or `SOURCE_DATE_EPOCH`.
+
+| Command                 | What it does                                                                 |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| `make build`            | Compiles the construct with jsii.                                            |
+| `make eslint`           | Runs ESLint with Prettier.                                                   |
+| `make test`             | Runs the unit tests with coverage.                                           |
+| `make package`          | Builds the construct, then the packages of all languages with jsii-pacmak.   |
+| `make validate-package` | Checks that `npm pack` contains the Lambda zip and the compiled construct.   |
+
+## Tests
+
+The unit tests in `tests/` run with vitest. They never call AWS: they replace `send` of the AWS SDK clients and the response to CloudFormation with mocks.
+
+```sh
+make test
+bunx vitest run tests/lambda.test.ts             # one file
+bunx vitest run tests/lambda.test.ts -t "name"   # one test by name
+```
+
+Every line of `lib/` and `lambda/` must be covered by tests. `make test` fails below 100 %, and so does Codecov on pull requests. `coverage/` holds the report.
+
+## Testing in AWS
+
+`test/` is a CDK app that deploys the construct for real, into the stack `EC2KeyPair` in `us-east-1`, with the AWS credentials of your shell. It creates several key pairs and secrets with fixed names (like `CFN-signing-key`) and a CloudFront public key. Use an AWS account of your own that you can clean up, never a production account.
+
+```sh
+cd test
+make deploy    # builds the Lambda and deploys the stack
+make diff      # shows what a deploy would change
+make DESTROY   # deletes the stack, the key pairs and their secrets
+```
+
+With `with_ec2=true`, the stack also launches an EC2 instance in the default VPC, which costs money until you destroy it.
+
+CI runs the same deploy and destroy for pull requests in its own AWS account, one run at a time, and only after the unit tests passed.
+
+## CI
+
+On pull requests, the unit tests and the AWS test only run if the pull request changes code or build files, as listed in the `changes` filter of `.github/workflows/test.yml`. When the code or the deployment starts to depend on another file, add it there, or the tests are skipped. CI also runs actionlint, zizmor and qlty, which fails on new code smells compared to main.
+
+## Code style
+
+- TypeScript in strict mode (`noImplicitAny`, `strictNullChecks`, `noUnusedLocals`, `noUnusedParameters`).
+- Prettier with single quotes, checked by `make eslint`.
+- ESLint enforces `@typescript-eslint/naming-convention` and `prefer-template`. Prefix unused variables and arguments with `_`.
+- Group imports: external packages (like `aws-cdk-lib` and `constructs`) first, then local ones. Use named imports.
+- Public methods have explicit return types.
+- Every public API has JSDoc, with `@default` for optional properties.
+- Constructs report invalid properties with `Annotations.of(this).addError()`.
+
+## Commits
+
+Commit messages and pull request titles follow [Conventional Commits](https://www.conventionalcommits.org):
+
+- `feat:` and `fix:` only for changes to the construct or the Lambda function that users get.
+- `chore:` for tooling, CI, tests and development dependencies.
+- `build(deps):` for updates of dependencies that ship to users, like the dependencies of `lambda/package.json`, which are bundled into the construct.
+- `docs:` for documentation only.
+
+Pull requests are squash merged with their title as commit message, so the title must be a conventional commit too. `.github/workflows/pr-conventional-title.yml` checks it.
+
+## Releases
+
+release-please builds `CHANGELOG.md` and a draft release from the conventional commits on main. `release-please.yml` then starts `publish.yml`, which builds the packages from the tag, publishes them to npm, PyPI, NuGet, Maven Central and the Go module proxy, and publishes the release last.
