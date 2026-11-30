@@ -165,9 +165,17 @@ jobs:
           name: package-js
           path: dist/js
 
-      # npm authenticates with OIDC and adds the provenance, there is no token
+      # npm authenticates with OIDC and adds the provenance, there is no token.
+      # A version that is already on npm (re-run after a partly failed publish) is skipped.
       - name: Publish to npm
-        run: npm publish dist/js/*.tgz --access public
+        run: |
+          set -euo pipefail
+          PACKAGE="$(jq -r '.name + "@" + .version' package.json)"
+          if [[ "$(npm view "${PACKAGE}" version 2> /dev/null || true)" == "${PACKAGE#*@}" ]]; then
+            echo "${PACKAGE} is already published, skipping"
+            exit 0
+          fi
+          npm publish dist/js/*.tgz --access public
 
   publish-python:
     name: Publish to PyPI
@@ -187,6 +195,7 @@ jobs:
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: dist/python
+          skip-existing: true # re-run after a partly failed publish
 
   publish-dotnet:
     name: Publish to NuGet
@@ -212,12 +221,14 @@ jobs:
         with:
           user: udondan
 
-      # The symbols package (.snupkg) next to it is pushed with it
+      # The symbols package (.snupkg) next to it is pushed with it. A version that is already on
+      # NuGet (re-run after a partly failed publish) is skipped.
       - name: Publish to NuGet
         run: |
           dotnet nuget push dist/dotnet/*.nupkg \
             --api-key "$NUGET_API_KEY" \
-            --source https://api.nuget.org/v3/index.json
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
         env:
           NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
 
