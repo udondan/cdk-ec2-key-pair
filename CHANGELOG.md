@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.2.1](https://github.com/udondan/cdk-ec2-key-pair/compare/v5.2.0...v5.2.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* do not log the private key at debug level ([#1758](https://github.com/udondan/cdk-ec2-key-pair/issues/1758)) ([17500d5](https://github.com/udondan/cdk-ec2-key-pair/commit/17500d5ef0606993661c34aa2f9f1736684a37a0)), closes [#1757](https://github.com/udondan/cdk-ec2-key-pair/issues/1757)
+
 ## [5.2.0](https://github.com/udondan/cdk-ec2-key-pair/compare/v5.1.7...v5.2.0) (2026-11-10)
 
 
