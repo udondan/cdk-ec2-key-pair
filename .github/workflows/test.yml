@@ -14,6 +14,10 @@ on:
     branches:
       - main
 
+env:
+  # `mise run` must not install the tools a job left out of install_args
+  MISE_TASK_RUN_AUTO_INSTALL: "false"
+
 jobs:
   # Only one run at a time may use the AWS test account.
   boarding-gate:
@@ -63,7 +67,7 @@ jobs:
               - package.json
               - bun.lock
               - mise.toml
-              - Makefile
+              - bin/validate-package
               - tsconfig*.json
               - eslint.config.js
               - .prettierrc
@@ -126,12 +130,12 @@ jobs:
       - name: Install dependencies
         run: |
           set -euo pipefail
-          make install
+          mise run install
           sudo apt-get update
           sudo apt-get install -y tree
 
       - name: Linting
-        run: make eslint
+        run: mise run eslint
 
       - name: Set Build Permissions
         run: |
@@ -158,27 +162,27 @@ jobs:
               --query 'Tags[?Key==`Test`].Value' --output text
           }
 
-          cd test
-          make deploy get-secret-values
+          mise run aws:deploy
+          mise run aws:secret-values
           if [ "$(get_secret_values)" != "default" ]; then
             echo "Unexpected secret value"
             exit 1
           fi
 
-          TAG_VALUE=working make deploy
+          TAG_VALUE=working mise run aws:deploy
           if [ "$(get_secret_values)" != "working" ]; then
             echo "Unexpected secret value"
             exit 1
           fi
 
-          make DESTROY
+          mise run aws:destroy
 
       - name: Build source w/ jsii
         run: |
           set -euo pipefail
-          lambda/build
-          bunx jsii
-          make validate-package
+          mise run lambda
+          mise run build
+          mise run validate-package
 
       - name: Build packages w/ jsii-pacmak
         id: pacmak
@@ -238,10 +242,10 @@ jobs:
 
       # Without the CDK app in test/
       - name: Install dependencies
-        run: make install-root
+        run: mise run install-root
 
       - name: Test
-        run: make test
+        run: mise run test
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1

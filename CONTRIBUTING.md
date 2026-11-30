@@ -6,42 +6,45 @@ Node and Bun are pinned in `mise.toml`, as are the workflow linters (actionlint,
 
 ```sh
 mise install
-make install   # bun install --frozen-lockfile
+mise run install   # bun install --frozen-lockfile
 ```
 
-The root package and the CDK app in `test/` (a Bun workspace) share the root `bun.lock`. `make install-root` installs only the dependencies of the root package, which is enough for the unit tests.
+The root package and the CDK app in `test/` (a Bun workspace) share the root `bun.lock`. `mise run install-root` installs only the dependencies of the root package, which is enough for the unit tests.
 
-`lambda/` is not part of the workspace. It has its own `bun.lock`, and `lambda/build` installs its dependencies into `lambda/node_modules` and zips them with the compiled code into `lambda/code.zip`, which ships in the package. It uses `tsc` of the root package, so run `make install` first. It takes the time of the last commit of the Lambda as file time, so it needs the full git history or `SOURCE_DATE_EPOCH`.
+`lambda/` is not part of the workspace. It has its own `bun.lock`, and `lambda/build` installs its dependencies into `lambda/node_modules` and zips them with the compiled code into `lambda/code.zip`, which ships in the package. It uses `tsc` of the root package, so run `mise run install` first. It takes the time of the last commit of the Lambda as file time, so it needs the full git history or `SOURCE_DATE_EPOCH`.
 
-| Command                 | What it does                                                                 |
-| ----------------------- | ---------------------------------------------------------------------------- |
-| `make build`            | Compiles the construct with jsii.                                            |
-| `make eslint`           | Runs ESLint with Prettier.                                                   |
-| `make test`             | Runs the unit tests with coverage.                                           |
-| `make package`          | Builds the construct, then the packages of all languages with jsii-pacmak.   |
-| `make validate-package` | Checks that `npm pack` contains the Lambda zip and the compiled construct.   |
+All project tasks are mise tasks in `mise.toml`. `mise tasks` lists them.
+
+| Command                     | What it does                                                               |
+| --------------------------- | -------------------------------------------------------------------------- |
+| `mise run build`            | Compiles the construct with jsii.                                          |
+| `mise run eslint`           | Runs ESLint with Prettier.                                                 |
+| `mise run test`             | Runs the unit tests with coverage.                                         |
+| `mise run lambda`           | Builds the Lambda function into `lambda/code.zip`.                         |
+| `mise run package`          | Builds the construct, then the packages of all languages with jsii-pacmak. |
+| `mise run validate-package` | Checks that `npm pack` contains the Lambda zip and the compiled construct. |
+| `mise run clean`            | Removes all `node_modules` directories.                                    |
 
 ## Tests
 
 The unit tests in `tests/` run with vitest. They never call AWS: they replace `send` of the AWS SDK clients and the response to CloudFormation with mocks.
 
 ```sh
-make test
+mise run test
 bunx vitest run tests/lambda.test.ts             # one file
 bunx vitest run tests/lambda.test.ts -t "name"   # one test by name
 ```
 
-Every line of `lib/` and `lambda/` must be covered by tests. `make test` fails below 100 %, and so does Codecov on pull requests. `coverage/` holds the report.
+Every line of `lib/` and `lambda/` must be covered by tests. `mise run test` fails below 100 %, and so does Codecov on pull requests. `coverage/` holds the report.
 
 ## Testing in AWS
 
 `test/` is a CDK app that deploys the construct for real, into the stack `EC2KeyPair` in `us-east-1`, with the AWS credentials of your shell. It creates several key pairs and secrets with fixed names (like `CFN-signing-key`) and a CloudFront public key. Use an AWS account of your own that you can clean up, never a production account.
 
 ```sh
-cd test
-make deploy    # builds the Lambda and deploys the stack
-make diff      # shows what a deploy would change
-make DESTROY   # deletes the stack, the key pairs and their secrets
+mise run aws:deploy    # builds the Lambda and deploys the stack
+mise run aws:diff      # shows what a deploy would change
+mise run aws:destroy   # deletes the stack, the key pairs and their secrets
 ```
 
 With `with_ec2=true`, the stack also launches an EC2 instance in the default VPC, which costs money until you destroy it.
@@ -55,7 +58,7 @@ On pull requests, the unit tests and the AWS test only run if the pull request c
 ## Code style
 
 - TypeScript in strict mode (`noImplicitAny`, `strictNullChecks`, `noUnusedLocals`, `noUnusedParameters`).
-- Prettier with single quotes, checked by `make eslint`.
+- Prettier with single quotes, checked by `mise run eslint`.
 - ESLint enforces `@typescript-eslint/naming-convention` and `prefer-template`. Prefix unused variables and arguments with `_`.
 - Group imports: external packages (like `aws-cdk-lib` and `constructs`) first, then local ones. Use named imports.
 - Public methods have explicit return types.
