@@ -1,6 +1,12 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  resolve: {
+    // lambda/build installs the Lambda's dependencies into lambda/node_modules.
+    // The tests must use the root copies, or mocks of them don't apply to the
+    // Lambda code.
+    dedupe: ['aws-cloudformation-custom-resource', 'sshpk'],
+  },
   test: {
     include: ['tests/**/*.test.ts'],
     coverage: {
