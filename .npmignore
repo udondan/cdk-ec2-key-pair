@@ -23,7 +23,6 @@ bun.lock
 .qlty
 .release-please-manifest.json
 CHANGELOG.md
-Makefile
 release-please-config.json
 renovate.json
 mise.toml
