@@ -244,6 +244,21 @@ describe('handler', () => {
     expect(response.Status).toBe('SUCCESS');
     expect(console.debug).toHaveBeenCalled();
   });
+
+  it('does not log the private key at debug level', async () => {
+    const response = await invoke('Create', { LogLevel: LogLevel.DEBUG });
+    expect(response.Status).toBe('SUCCESS');
+    expect(inputs(CreateSecretCommand)[0]).toEqual(
+      expect.objectContaining({ SecretString: privateKey }),
+    );
+    const logged = vi
+      .mocked(console.debug)
+      .mock.calls.flat()
+      .map((arg) => String(arg))
+      .join('\n');
+    expect(logged).toContain('secretsmanager.createSecret:');
+    expect(logged).not.toContain(privateKey.split('\n')[1]);
+  });
 });
 
 describe('Create', () => {
