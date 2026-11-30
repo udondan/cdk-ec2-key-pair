@@ -99,7 +99,12 @@ async function createSecret(
     Tags: makeTags(resource, resource.properties.Tags.value),
     /* eslint-enable @typescript-eslint/naming-convention */
   };
-  log.debug('secretsmanager.createSecret:', JSON.stringify(params, null, 2));
+  log.debug(
+    'secretsmanager.createSecret:',
+    // The secret value is the key itself and must not end up in the logs
+    // eslint-disable-next-line @typescript-eslint/naming-convention
+    JSON.stringify({ ...params, SecretString: '***' }, null, 2),
+  );
   const result = await secretsManagerClient.send(
     new CreateSecretCommand(params),
   );
