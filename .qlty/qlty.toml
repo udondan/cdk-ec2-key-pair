@@ -64,6 +64,13 @@ mode = "block"
 name = "default"
 default = true
 
+# Prettier also formats the files that ESLint does not lint, like the YAML
+# files, in the version of package.json.
+[[plugin]]
+name = "prettier"
+package_file = "package.json"
+package_filters = ["prettier"]
+
 [[plugin]]
 name = "radarlint-js"
 
