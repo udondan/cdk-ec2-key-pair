@@ -50,6 +50,8 @@ jobs:
       contents: read
       pull-requests: read # paths-filter lists the PR's files via the API
     outputs:
+      codeql-actions: ${{ steps.filter.outputs.codeql-actions }}
+      codeql-javascript-typescript: ${{ steps.filter.outputs.codeql-javascript-typescript }}
       code: ${{ steps.filter.outputs.code }}
     steps:
       - name: Check turn
@@ -59,6 +61,24 @@ jobs:
         id: filter
         with:
           filters: |
+            codeql-actions:
+              - .github/workflows/**
+              - .github/actions/**
+              - '**/action.yml'
+              - '**/action.yaml'
+              - .github/workflows/codeql.yml
+              - .github/scripts/check-codeql-results.sh
+            codeql-javascript-typescript:
+              - '**/*.ts'
+              - '**/*.mts'
+              - '**/*.cts'
+              - '**/*.js'
+              - '**/*.mjs'
+              - '**/*.cjs'
+              - package.json
+              - bun.lock
+              - .github/workflows/codeql.yml
+              - .github/scripts/check-codeql-results.sh
             code:
               - lib/**
               - lambda/**
@@ -366,9 +386,25 @@ jobs:
             exit 1
           fi
 
+  # Each analysis only runs if its files changed. Skipped if boarding-gate or changes failed or was
+  # cancelled; the required job fails on those anyway.
+  codeql:
+    needs: [boarding-gate, changes]
+    if: >-
+      ${{ !cancelled()
+      && needs.boarding-gate.result != 'failure' && needs.boarding-gate.result != 'cancelled'
+      && needs.changes.result != 'failure' && needs.changes.result != 'cancelled' }}
+    uses: $/.github/workflows/codeql.yml
+    with:
+      actions: ${{ needs.changes.result == 'skipped' || needs.changes.outputs.codeql-actions == 'true' }}
+      javascript-typescript: ${{ needs.changes.result == 'skipped' || needs.changes.outputs.codeql-javascript-typescript == 'true' }}
+    permissions:
+      contents: read
+      security-events: write # upload the results
+
   # The only test check the ruleset requires, whatever jobs are added later.
   required:
-    needs: [boarding-gate, changes, test, unit, coverage, actions, qlty]
+    needs: [boarding-gate, changes, test, unit, coverage, actions, qlty, codeql]
     if: always()
     runs-on: ubuntu-latest
     steps:
