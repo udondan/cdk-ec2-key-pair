@@ -34,5 +34,5 @@ module.exports = tseslint.config(
       'prefer-template': 'error',
       '@typescript-eslint/naming-convention': 'error',
     },
-  }
+  },
 );

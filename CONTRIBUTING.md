@@ -60,7 +60,7 @@ CodeQL (`.github/workflows/codeql.yml`) runs from the Test workflow, one analysi
 ## Code style
 
 - TypeScript in strict mode (`noImplicitAny`, `strictNullChecks`, `noUnusedLocals`, `noUnusedParameters`).
-- Prettier with single quotes, checked by `mise run eslint`.
+- Prettier with single quotes, checked by `mise run eslint` for the code and by qlty for all other files (`.prettierignore` excludes the generated `CHANGELOG.md`).
 - ESLint enforces `@typescript-eslint/naming-convention` and `prefer-template`. Prefix unused variables and arguments with `_`.
 - Group imports: external packages (like `aws-cdk-lib` and `constructs`) first, then local ones. Use named imports.
 - Public methods have explicit return types.
