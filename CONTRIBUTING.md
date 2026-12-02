@@ -55,6 +55,8 @@ CI runs the same deploy and destroy for pull requests in its own AWS account, on
 
 On pull requests, the unit tests and the AWS test only run if the pull request changes code or build files, as listed in the `changes` filter of `.github/workflows/test.yml`. When the code or the deployment starts to depend on another file, add it there, or the tests are skipped. CI also runs actionlint, zizmor and qlty, which fails on new code smells compared to main.
 
+CodeQL (`.github/workflows/codeql.yml`) runs from the Test workflow, one analysis per language, each only when its `codeql-<language>` filter matches. The `required` job covers it: a skipped analysis passes, and an analysis fails on an alert of severity `error` or of security severity high or above.
+
 ## Code style
 
 - TypeScript in strict mode (`noImplicitAny`, `strictNullChecks`, `noUnusedLocals`, `noUnusedParameters`).
