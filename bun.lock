@@ -5,9 +5,9 @@
     "": {
       "name": "cdk-ec2-key-pair",
       "devDependencies": {
-        "@aws-sdk/client-ec2": "3.1179.0",
-        "@aws-sdk/client-secrets-manager": "3.1179.0",
-        "@aws-sdk/client-sts": "3.1179.0",
+        "@aws-sdk/client-ec2": "3.1181.0",
+        "@aws-sdk/client-secrets-manager": "3.1181.0",
+        "@aws-sdk/client-sts": "3.1181.0",
         "@types/node": "26.6.11",
         "@types/sshpk": "1.17.5",
         "@typescript-eslint/eslint-plugin": "8.74.0",
@@ -22,7 +22,7 @@
         "jsii": "6.0.25",
         "jsii-pacmak": "1.143.0",
         "prettier": "3.10.1",
-        "publib": "0.3.15",
+        "publib": "0.3.16",
         "sshpk": "1.18.0",
         "typescript": "6.0.3",
         "typescript-eslint": "8.74.0",
@@ -37,7 +37,7 @@
       "name": "test",
       "version": "0.0.0",
       "dependencies": {
-        "@aws-sdk/client-sts": "3.1179.0",
+        "@aws-sdk/client-sts": "3.1181.0",
         "@types/node": "26.6.11",
         "aws-cdk": "2.1149.0",
         "typescript": "5.9.3",
@@ -56,11 +56,11 @@
 
     "@aws-sdk/client-codeartifact": ["@aws-sdk/client-codeartifact@3.1180.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.2", "@aws-sdk/credential-provider-node": "^3.972.99", "@aws-sdk/types": "^3.975.1", "@smithy/core": "^3.41.1", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.20.0", "tslib": "^2.6.2" } }, "sha512-pc+Zwy2lbOY6k6myrGzDSAIWuzutVhljyacsZhcy8Kd48FR0B7big4sQ2hVGjzp2ycTPhrwuUqAWRkKP18JDPw=="],
 
-    "@aws-sdk/client-ec2": ["@aws-sdk/client-ec2@3.1179.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.2", "@aws-sdk/credential-provider-node": "^3.972.99", "@aws-sdk/middleware-sdk-ec2": "^3.972.74", "@aws-sdk/types": "^3.975.1", "@smithy/core": "^3.41.1", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.20.0", "tslib": "^2.6.2" } }, "sha512-dlbPJOaMG6r2ZLHl0d2QYUjcoCEP/jVS4NWIc8Q2AXPpo6b0t3pnrSpbyYysryFPyVVRZ44si8vXzMVHmyv/Jg=="],
+    "@aws-sdk/client-ec2": ["@aws-sdk/client-ec2@3.1181.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.2", "@aws-sdk/credential-provider-node": "^3.972.99", "@aws-sdk/middleware-sdk-ec2": "^3.972.74", "@aws-sdk/types": "^3.975.1", "@smithy/core": "^3.41.1", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.20.0", "tslib": "^2.6.2" } }, "sha512-3sO5A68ZxC9bcQHgD21DnBb1D5ESr9xBAG1CpddExBwDy7LfHDXM09tIX4NZBrKAc54OQ54Eu36HKOofypKoiA=="],
 
-    "@aws-sdk/client-secrets-manager": ["@aws-sdk/client-secrets-manager@3.1179.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.2", "@aws-sdk/credential-provider-node": "^3.972.99", "@aws-sdk/types": "^3.975.1", "@smithy/core": "^3.41.1", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.20.0", "tslib": "^2.6.2" } }, "sha512-cTiffOMy2sEoSdx5FLJYhEaz/kHJ5RXM0KztxRl5TG0GXBt+6cbUgxzKlkub4H3cv9izsrreuDV6Io/mMixUqw=="],
+    "@aws-sdk/client-secrets-manager": ["@aws-sdk/client-secrets-manager@3.1181.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.2", "@aws-sdk/credential-provider-node": "^3.972.99", "@aws-sdk/types": "^3.975.1", "@smithy/core": "^3.41.1", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.20.0", "tslib": "^2.6.2" } }, "sha512-UuFR0yH4onZ8LDyk4B2C8+vY0wd7BxPLK9Am9ZZ+PNAqbNdBHCo6eCARcpUl7m2qfjIgbfsZhyNI5/adjhh2zA=="],
 
-    "@aws-sdk/client-sts": ["@aws-sdk/client-sts@3.1179.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.2", "@aws-sdk/credential-provider-node": "^3.972.99", "@aws-sdk/signature-v4-multi-region": "^3.996.52", "@aws-sdk/types": "^3.975.1", "@smithy/core": "^3.41.1", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.20.0", "tslib": "^2.6.2" } }, "sha512-TlYlyuxqW1QUfsTQ4z1+YfSaUcOrMVDLYnqqM4VjXdGS/xLxXRnaEFEJrogpp0ooPj8AGfNSKDkDoa4cxgHU7Q=="],
+    "@aws-sdk/client-sts": ["@aws-sdk/client-sts@3.1181.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.2", "@aws-sdk/credential-provider-node": "^3.972.99", "@aws-sdk/signature-v4-multi-region": "^3.996.52", "@aws-sdk/types": "^3.975.1", "@smithy/core": "^3.41.1", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.20.0", "tslib": "^2.6.2" } }, "sha512-LZOnk2KWzkCp8xjnRddDqTIl9k4GZnVdbLMg3m3+//q7zRJJJLwUlTBPW82rcBPFX+24I1XPO4dprRboI2iKow=="],
 
     "@aws-sdk/core": ["@aws-sdk/core@3.981.2", "", { "dependencies": { "@aws-sdk/types": "^3.975.1", "@aws-sdk/xml-builder": "^3.972.43", "@aws/lambda-invoke-store": "^0.3.0", "@smithy/core": "^3.41.1", "@smithy/signature-v4": "^5.7.5", "@smithy/types": "^4.20.0", "bowser": "^2.11.0", "tslib": "^2.6.2" } }, "sha512-N3XKZdfa+Dcm7Kl8NJnaaHLx860Ts3QYHOraj/wuKOYHqqCApQBIKwzSxrpwZdwrqfbPt7BvJdYVhVMPpsRoGA=="],
 
@@ -532,7 +532,7 @@
 
     "prettier-linter-helpers": ["prettier-linter-helpers@1.0.1", "", { "dependencies": { "fast-diff": "^1.1.2" } }, "sha512-SxToR7P8Y2lWmv/kTzVLC1t/GDI2WGjMwNhLLE9qtH8Q13C+aEmuRlzDst4Up4s0Wc8sF2M+J57iB3cMLqftfg=="],
 
-    "publib": ["publib@0.3.15", "", { "dependencies": { "@aws-sdk/client-codeartifact": "^3.1173.0", "@aws-sdk/credential-providers": "^3.1173.0", "fs-extra": "^8.1.0", "p-queue": "6", "shlex": "^2.1.2", "yargs": "^17", "zx": "^8.8.5" }, "bin": { "publib": "bin/publib", "publib-ca": "bin/publib-ca", "publib-npm": "bin/publib-npm", "publib-pypi": "bin/publib-pypi", "jsii-release": "bin/jsii-release-shim", "publib-maven": "bin/publib-maven", "publib-nuget": "bin/publib-nuget", "publib-github": "bin/publib-github", "publib-golang": "bin/publib-golang", "jsii-release-ca": "bin/jsii-release-shim", "jsii-release-npm": "bin/jsii-release-shim", "jsii-release-pypi": "bin/jsii-release-shim", "jsii-release-shim": "bin/jsii-release-shim", "jsii-release-maven": "bin/jsii-release-shim", "jsii-release-nuget": "bin/jsii-release-shim", "jsii-release-github": "bin/jsii-release-shim", "jsii-release-golang": "bin/jsii-release-shim" } }, "sha512-X+eGd+Hf7C14CbecdfnxszSn5UJhIYkP1DkVl4za+knAXMkURBFNILUZaQfYPoErRcugx6HugtjnGfTz8qvjXQ=="],
+    "publib": ["publib@0.3.16", "", { "dependencies": { "@aws-sdk/client-codeartifact": "^3.1178.0", "@aws-sdk/credential-providers": "^3.1178.0", "fs-extra": "^8.1.0", "p-queue": "6", "shlex": "^2.1.2", "yargs": "^17", "zx": "^8.8.5" }, "bin": { "publib": "bin/publib", "publib-ca": "bin/publib-ca", "publib-npm": "bin/publib-npm", "publib-pypi": "bin/publib-pypi", "jsii-release": "bin/jsii-release-shim", "publib-maven": "bin/publib-maven", "publib-nuget": "bin/publib-nuget", "publib-github": "bin/publib-github", "publib-golang": "bin/publib-golang", "jsii-release-ca": "bin/jsii-release-shim", "jsii-release-npm": "bin/jsii-release-shim", "jsii-release-pypi": "bin/jsii-release-shim", "jsii-release-shim": "bin/jsii-release-shim", "jsii-release-maven": "bin/jsii-release-shim", "jsii-release-nuget": "bin/jsii-release-shim", "jsii-release-github": "bin/jsii-release-shim", "jsii-release-golang": "bin/jsii-release-shim" } }, "sha512-KhwR0xAF9NyrcUsQouuQuOTCRUJPmvwaSyFg6jjO8hlgoNw3VGvN/GJl5Y6/R7LdoGmMuDHDklB28NbLtt2Fzw=="],
 
     "punycode": ["punycode@2.3.1", "", {}, "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg=="],
 
