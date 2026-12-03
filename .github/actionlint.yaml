@@ -1,3 +1,4 @@
+---
 paths:
   .github/workflows/test.yml:
     ignore:
