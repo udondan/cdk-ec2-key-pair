@@ -7,8 +7,8 @@
 </picture>
 
 [![Source](https://img.shields.io/badge/Source-GitHub-blue?logo=github)][source]
-[![Test](https://github.com/udondan/cdk-ec2-key-pair/workflows/Test/badge.svg)](https://github.com/udondan/cdk-ec2-key-pair/actions?query=workflow%3ATest)
 [![Construct Hub](https://img.shields.io/badge/Construct%20Hub-cdk--ec2--key--pair-blue)][docs]
+[![Test](https://github.com/udondan/cdk-ec2-key-pair/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/udondan/cdk-ec2-key-pair/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/udondan/cdk-ec2-key-pair/graph/badge.svg)](https://codecov.io/gh/udondan/cdk-ec2-key-pair)
 [![Maintainability](https://qlty.sh/gh/udondan/projects/cdk-ec2-key-pair/maintainability.svg)][qlty]
 [![GitHub](https://img.shields.io/github/license/udondan/cdk-ec2-key-pair)][license]
