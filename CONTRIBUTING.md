@@ -13,6 +13,14 @@ The root package and the CDK app in `test/` (a Bun workspace) share the root `bu
 
 `lambda/` is not part of the workspace. It has its own `bun.lock`, and `lambda/build` installs its dependencies into `lambda/node_modules` and zips them with the compiled code into `lambda/code.zip`, which ships in the package. It uses `tsc` of the root package, so run `mise run install` first. It takes the time of the last commit of the Lambda as file time, so it needs the full git history or `SOURCE_DATE_EPOCH`.
 
+For the git hooks you also need [qlty](https://docs.qlty.sh/cli/quickstart) and [jq](https://jqlang.org/download/). Install the hooks once per clone:
+
+```sh
+mise run hooks
+```
+
+It links the scripts from `.githooks` into the hooks directory shared by all worktrees. The `pre-commit` hook runs the fast checks of CI: `mise run eslint` (ESLint with Prettier), `qlty check --all` and the qlty smells that are new against `origin/main`. When the commit changes `.github/` or `mise.toml`, it also runs actionlint (with shellcheck) and zizmor (offline) in the versions of `mise.toml`. It needs `node_modules`, so run `mise run install` first. There is no `pre-push` hook; run the unit tests with `mise run test`.
+
 All project tasks are mise tasks in `mise.toml`. `mise tasks` lists them.
 
 | Command                     | What it does                                                               |
