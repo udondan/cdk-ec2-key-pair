@@ -13,7 +13,7 @@ The root package and the CDK app in `test/` (a Bun workspace) share the root `bu
 
 `lambda/` is not part of the workspace. It has its own `bun.lock`, and `lambda/build` installs its dependencies into `lambda/node_modules` and zips them with the compiled code into `lambda/code.zip`, which ships in the package. It uses `tsc` of the root package, so run `mise run install` first. It takes the time of the last commit of the Lambda as file time, so it needs the full git history or `SOURCE_DATE_EPOCH`.
 
-For the git hooks you also need [qlty](https://docs.qlty.sh/cli/quickstart) and [jq](https://jqlang.org/download/). Install the hooks once per clone:
+For the git hooks you also need [mise](https://mise.jdx.dev), [qlty](https://docs.qlty.sh/cli/quickstart) and [jq](https://jqlang.org/download/). Install the hooks once per clone:
 
 ```sh
 mise run hooks
