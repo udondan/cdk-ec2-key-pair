@@ -40,7 +40,7 @@ exclude_patterns = [
   "**/templates/**",
   "**/testdata/**",
   "**/vendor/**",
-  "**/.claude/**",
+  ".claude/**",
   # Symlink to lambda/types.ts, jsii needs the file in lib/
   "lib/types.ts",
   # Symlink to AGENTS.md, which is linted; no need to lint the same content twice

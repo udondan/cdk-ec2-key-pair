@@ -19,7 +19,7 @@ For the git hooks you also need [mise](https://mise.jdx.dev), [qlty](https://doc
 mise run hooks
 ```
 
-It links the scripts from `.githooks` into the hooks directory shared by all worktrees. The `pre-commit` hook runs the fast checks of CI: `mise run eslint` (ESLint with Prettier), `qlty check --all` and the qlty smells that are new against `origin/main`. When the commit changes `.github/` or `mise.toml`, it also runs actionlint (with shellcheck) and zizmor (offline) in the versions of `mise.toml`. It needs `node_modules`, so run `mise run install` first. There is no `pre-push` hook; run the unit tests with `mise run test`.
+It links the scripts from `.githooks` into the hooks directory shared by all worktrees. Run it again in the main checkout after a hook was added. The `pre-commit` hook runs the fast checks of CI: `mise run eslint` (ESLint with Prettier), `qlty check --all` and the qlty smells that are new against `origin/main`. When the commit changes `.github/` or `mise.toml`, it also runs actionlint (with shellcheck) and zizmor (offline) in the versions of `mise.toml`. It needs `node_modules`, so run `mise run install` first. There is no `pre-push` hook; run the unit tests with `mise run test`.
 
 All project tasks are mise tasks in `mise.toml`. `mise tasks` lists them.
 
