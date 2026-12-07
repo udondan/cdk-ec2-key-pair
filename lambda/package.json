@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "aws-cloudformation-custom-resource": "5.1.5",
+    "aws-cloudformation-custom-resource": "5.1.6",
     "sshpk": "1.18.0"
   }
 }

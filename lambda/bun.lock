@@ -4,7 +4,7 @@
   "workspaces": {
     "": {
       "dependencies": {
-        "aws-cloudformation-custom-resource": "5.1.5",
+        "aws-cloudformation-custom-resource": "5.1.6",
         "sshpk": "1.18.0",
       },
     },
@@ -14,7 +14,7 @@
 
     "assert-plus": ["assert-plus@1.0.0", "", {}, "sha512-NfJ4UzBCcQGLDlQq7nHxH+tv3kyZ0hHQqF5BO6J7tNJeP5do1llPr8dZ8zHonfhAu0PHAdMkSo+8o0wxg9lZWw=="],
 
-    "aws-cloudformation-custom-resource": ["aws-cloudformation-custom-resource@5.1.5", "", {}, "sha512-zPFpc67jnb3UjGwAWYPZ29u7vV8Ic32JY8DcSkZgVLS6rx367YsQgMd4kD8Q8gpH6EIW9HGh/UxARjNnHBTIJg=="],
+    "aws-cloudformation-custom-resource": ["aws-cloudformation-custom-resource@5.1.6", "", {}, "sha512-8C2fZqO1hUfNabMlwcbkd/cSLJ52uwelXO+dRGQDokgPISsOOkzvQGHocCuKEJFW8ZMr/vuF+PogvYkx+l69OQ=="],
 
     "bcrypt-pbkdf": ["bcrypt-pbkdf@1.0.2", "", { "dependencies": { "tweetnacl": "^0.14.3" } }, "sha512-qeFIXtP4MSoi6NLqO12WfqARWWuCKi2Rn/9hJLEmtB5yTNr9DqFWkJRCf2qShWzPeAMRnOgCrq0sg/KLv5ES9w=="],
 
