@@ -97,8 +97,9 @@ name = "yamllint"
 name = "markdownlint"
 
 # Shell scripts: .github/scripts/check-codeql-results.sh (by extension) and the
-# extensionless bash scripts bin/publish-maven, bin/validate-package and
-# lambda/build. qlty's shell file type only globs *.sh, so the extensionless
+# extensionless bash scripts bin/publish-maven, bin/validate-package,
+# lambda/build and the git hooks in .githooks/. qlty's shell file type only
+# globs *.sh and doesn't detect them by their shebang, so the extensionless
 # ones are added here explicitly. shfmt also formats them.
 [file_types.shell]
 globs = [
@@ -107,6 +108,7 @@ globs = [
   "bin/publish-maven",
   "bin/validate-package",
   "lambda/build",
+  ".githooks/*",
 ]
 
 [[plugin]]
