@@ -74,9 +74,9 @@
     "test"
   ],
   "devDependencies": {
-    "@aws-sdk/client-ec2": "3.1184.0",
-    "@aws-sdk/client-secrets-manager": "3.1184.0",
-    "@aws-sdk/client-sts": "3.1184.0",
+    "@aws-sdk/client-ec2": "3.1185.0",
+    "@aws-sdk/client-secrets-manager": "3.1185.0",
+    "@aws-sdk/client-sts": "3.1185.0",
     "@types/node": "26.6.11",
     "@types/sshpk": "1.17.5",
     "@typescript-eslint/eslint-plugin": "8.74.0",
