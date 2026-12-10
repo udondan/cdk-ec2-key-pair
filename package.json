@@ -88,7 +88,7 @@
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-prettier": "5.5.7",
-    "jsii": "6.0.25",
+    "jsii": "6.0.26",
     "jsii-pacmak": "1.143.0",
     "prettier": "3.10.2",
     "publib": "0.3.16",
