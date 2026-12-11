@@ -1,0 +1,106 @@
+[tools]
+# Runtime and package manager. The only place for these versions: the workflows
+# install them with jdx/mise-action.
+node = "26"
+bun = "1.4.5"
+# Workflow linting in test.yml
+actionlint = "1.7.12"
+# The runner's own shellcheck is older and reports differently. actionlint runs it over every `run:` block.
+shellcheck = "0.12.0"
+zizmor = "1.33.1"
+
+# All project tasks. `mise tasks` lists them, `mise run <task>` runs one.
+
+# The root package and the CDK app in test/ (a Bun workspace) share one bun.lock.
+[tasks.install]
+description = "Install the dependencies of the root package and the CDK app in test/"
+run = "bun install --frozen-lockfile"
+
+[tasks.install-root]
+description = "Install only the dependencies of the root package, enough for the unit tests"
+run = "bun install --frozen-lockfile --filter cdk-ec2-key-pair"
+
+[tasks.clean]
+description = "Remove all node_modules directories"
+run = "rm -rf node_modules test/node_modules lambda/node_modules"
+
+[tasks.build]
+description = "Compile the construct with jsii"
+run = "bun run build"
+
+[tasks.package]
+description = "Build the construct, then the packages of all languages with jsii-pacmak"
+depends = ["build"]
+run = "bun run package"
+
+[tasks.test]
+description = "Run the unit tests with coverage"
+run = "bun run test:coverage"
+
+[tasks.eslint]
+description = "Run ESLint with Prettier"
+run = "bunx eslint ."
+
+[tasks.lambda]
+description = "Build the Lambda function into lambda/code.zip"
+run = "lambda/build"
+
+[tasks.hooks]
+description = "Install the git hooks from .githooks as symlinks"
+# The hooks directory is shared by all worktrees; the links point to the main
+# checkout's copies of the scripts.
+run = """
+hooks="$(git rev-parse --path-format=absolute --git-common-dir)/hooks"
+mkdir -p "$hooks"
+for hook in .githooks/*; do
+  name="$(basename "$hook")"
+  ln -sf "../../.githooks/$name" "$hooks/$name"
+  echo "installed $hooks/$name"
+  # The relative link assumes the git directory is <checkout>/.git, which a
+  # separate git directory (git init --separate-git-dir) breaks.
+  if [ ! -x "$hooks/$name" ]; then
+    echo "warning: $hooks/$name does not resolve to an executable file; the hook will not run (a separate git directory, or the main checkout lacks .githooks/$name)" >&2
+  fi
+done
+# Git ignores the hooks directory when core.hooksPath is set. The hooks then
+# only run if the hooks in that path call the ones installed here.
+path="$(git config --get core.hooksPath || true)"
+if [ -n "$path" ]; then
+  echo "note: core.hooksPath is set to $path; the installed hooks run only if the hooks there call $hooks/<name>" >&2
+fi
+"""
+
+[tasks.validate-package]
+description = "Check that npm pack contains the Lambda zip and the compiled construct"
+run = "bin/validate-package"
+
+# The CDK app in test/ deploys the construct into the stack EC2KeyPair in us-east-1.
+
+[tasks."aws:diff"]
+description = "Build the Lambda and the CDK app, then show what a deploy would change"
+depends = ["lambda"]
+dir = "{{config_root}}/test"
+env = { AWS_REGION = "us-east-1" }
+run = ["bun run build", "bun run cdk diff --color"]
+
+[tasks."aws:deploy"]
+description = "Build the Lambda and the CDK app, then deploy the test stack"
+depends = ["lambda"]
+dir = "{{config_root}}/test"
+env = { AWS_REGION = "us-east-1" }
+run = ["bun run build", "bun run cdk deploy --color --require-approval never"]
+
+[tasks."aws:destroy"]
+description = "Delete the test stack, its key pairs and their secrets"
+depends = ["lambda"]
+dir = "{{config_root}}/test"
+env = { AWS_REGION = "us-east-1" }
+run = ["bun run build", "bun run cdk destroy --color --force"]
+
+[tasks."aws:secret-values"]
+description = "Print the secrets of the key pair CFN-signing-key from the test stack"
+env = { AWS_REGION = "us-east-1" }
+run = [
+  "aws secretsmanager get-secret-value --secret-id ec2-ssh-key/CFN-signing-key/private --query SecretString --output text",
+  "aws secretsmanager get-secret-value --secret-id ec2-ssh-key/CFN-signing-key/public --query SecretString --output text",
+]
