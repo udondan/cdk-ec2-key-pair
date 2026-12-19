@@ -6,7 +6,7 @@
     "cdk": "cdk"
   },
   "dependencies": {
-    "@aws-sdk/client-sts": "3.1191.0",
+    "@aws-sdk/client-sts": "3.1192.0",
     "@types/node": "26.6.12",
     "aws-cdk": "2.1151.0",
     "typescript": "5.9.3"
