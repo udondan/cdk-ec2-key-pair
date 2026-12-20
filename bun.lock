@@ -22,7 +22,7 @@
         "jsii": "6.0.28",
         "jsii-pacmak": "1.144.0",
         "prettier": "3.10.3",
-        "publib": "0.3.18",
+        "publib": "0.3.19",
         "sshpk": "1.18.0",
         "typescript": "6.0.3",
         "typescript-eslint": "8.76.0",
@@ -528,7 +528,7 @@
 
     "prettier-linter-helpers": ["prettier-linter-helpers@1.0.1", "", { "dependencies": { "fast-diff": "^1.1.2" } }, "sha512-SxToR7P8Y2lWmv/kTzVLC1t/GDI2WGjMwNhLLE9qtH8Q13C+aEmuRlzDst4Up4s0Wc8sF2M+J57iB3cMLqftfg=="],
 
-    "publib": ["publib@0.3.18", "", { "dependencies": { "@aws-sdk/client-codeartifact": "^3.1189.0", "@aws-sdk/credential-providers": "^3.1189.0", "fs-extra": "^8.1.0", "p-queue": "6", "shlex": "^2.1.2", "yargs": "^17", "zx": "^8.8.5" }, "bin": { "publib": "bin/publib", "publib-ca": "bin/publib-ca", "publib-npm": "bin/publib-npm", "publib-pypi": "bin/publib-pypi", "jsii-release": "bin/jsii-release-shim", "publib-maven": "bin/publib-maven", "publib-nuget": "bin/publib-nuget", "publib-github": "bin/publib-github", "publib-golang": "bin/publib-golang", "jsii-release-ca": "bin/jsii-release-shim", "jsii-release-npm": "bin/jsii-release-shim", "jsii-release-pypi": "bin/jsii-release-shim", "jsii-release-shim": "bin/jsii-release-shim", "jsii-release-maven": "bin/jsii-release-shim", "jsii-release-nuget": "bin/jsii-release-shim", "jsii-release-github": "bin/jsii-release-shim", "jsii-release-golang": "bin/jsii-release-shim" } }, "sha512-HkFZhB93vjzqLR1f0GXYvrxzzxqYtFdsfIT9sAwg0XLNb3LZST889Zi0+Ai96L4oiK9Q99Q+GcpGkTjg0Ca/Vg=="],
+    "publib": ["publib@0.3.19", "", { "dependencies": { "@aws-sdk/client-codeartifact": "^3.1189.0", "@aws-sdk/credential-providers": "^3.1189.0", "fs-extra": "^8.1.0", "p-queue": "6", "shlex": "^2.1.2", "yargs": "^17", "zx": "^8.8.5" }, "bin": { "publib": "bin/publib", "publib-ca": "bin/publib-ca", "publib-npm": "bin/publib-npm", "publib-pypi": "bin/publib-pypi", "jsii-release": "bin/jsii-release-shim", "publib-maven": "bin/publib-maven", "publib-nuget": "bin/publib-nuget", "publib-github": "bin/publib-github", "publib-golang": "bin/publib-golang", "jsii-release-ca": "bin/jsii-release-shim", "jsii-release-npm": "bin/jsii-release-shim", "jsii-release-pypi": "bin/jsii-release-shim", "jsii-release-shim": "bin/jsii-release-shim", "jsii-release-maven": "bin/jsii-release-shim", "jsii-release-nuget": "bin/jsii-release-shim", "jsii-release-github": "bin/jsii-release-shim", "jsii-release-golang": "bin/jsii-release-shim" } }, "sha512-Hq5aoCO/NE+NjDnEqrcTuHEDUqZsGF2JpIZUH4xobRBIW16FpOsfwkaCfOUcRoOptlHitWUORSKs76DZUt6hqg=="],
 
     "punycode": ["punycode@2.3.1", "", {}, "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg=="],
 
