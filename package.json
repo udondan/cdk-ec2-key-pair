@@ -74,9 +74,9 @@
     "test"
   ],
   "devDependencies": {
-    "@aws-sdk/client-ec2": "3.1193.0",
-    "@aws-sdk/client-secrets-manager": "3.1193.0",
-    "@aws-sdk/client-sts": "3.1193.0",
+    "@aws-sdk/client-ec2": "3.1194.0",
+    "@aws-sdk/client-secrets-manager": "3.1194.0",
+    "@aws-sdk/client-sts": "3.1194.0",
     "@types/node": "26.6.12",
     "@types/sshpk": "1.17.5",
     "@typescript-eslint/eslint-plugin": "8.76.0",
@@ -88,7 +88,7 @@
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-prettier": "5.5.7",
-    "jsii": "7.1.0",
+    "jsii": "7.1.1",
     "jsii-pacmak": "1.144.0",
     "prettier": "3.10.3",
     "publib": "0.3.19",

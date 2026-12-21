@@ -5,9 +5,9 @@
     "": {
       "name": "cdk-ec2-key-pair",
       "devDependencies": {
-        "@aws-sdk/client-ec2": "3.1193.0",
-        "@aws-sdk/client-secrets-manager": "3.1193.0",
-        "@aws-sdk/client-sts": "3.1193.0",
+        "@aws-sdk/client-ec2": "3.1194.0",
+        "@aws-sdk/client-secrets-manager": "3.1194.0",
+        "@aws-sdk/client-sts": "3.1194.0",
         "@types/node": "26.6.12",
         "@types/sshpk": "1.17.5",
         "@typescript-eslint/eslint-plugin": "8.76.0",
@@ -19,7 +19,7 @@
         "eslint": "10.17.0",
         "eslint-config-prettier": "10.2.0",
         "eslint-plugin-prettier": "5.5.7",
-        "jsii": "7.1.0",
+        "jsii": "7.1.1",
         "jsii-pacmak": "1.144.0",
         "prettier": "3.10.3",
         "publib": "0.3.19",
@@ -37,7 +37,7 @@
       "name": "test",
       "version": "0.0.0",
       "dependencies": {
-        "@aws-sdk/client-sts": "3.1193.0",
+        "@aws-sdk/client-sts": "3.1194.0",
         "@types/node": "26.6.12",
         "aws-cdk": "2.1151.0",
         "typescript": "5.9.3",
@@ -56,11 +56,11 @@
 
     "@aws-sdk/client-codeartifact": ["@aws-sdk/client-codeartifact@3.1189.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.4", "@aws-sdk/credential-provider-node": "^3.972.102", "@aws-sdk/types": "^3.975.2", "@smithy/core": "^3.42.0", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.21.0", "tslib": "^2.6.2" } }, "sha512-wGFKhKV9nihiBcQr4PUyldI1NmrGbf6S+vlYV8+RQJuceB+FD2rJX8O3SGMVUYYLdOUECkQoedqze8AAeMWqMw=="],
 
-    "@aws-sdk/client-ec2": ["@aws-sdk/client-ec2@3.1193.0", "", { "dependencies": { "@aws-sdk/core": "^3.982.2", "@aws-sdk/credential-provider-node": "^3.973.2", "@aws-sdk/middleware-sdk-ec2": "^3.972.79", "@aws-sdk/types": "^3.975.2", "@smithy/core": "^3.43.2", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.21.0", "tslib": "^2.6.2" } }, "sha512-/QxZi72vDAKM3r5mjbbeJeZaLLbfAAYjp1l4Gaftg0C1akeYARNBW6aWyaqlvNu5C2E9jqXtkXH6Hb4+LSAoiQ=="],
+    "@aws-sdk/client-ec2": ["@aws-sdk/client-ec2@3.1194.0", "", { "dependencies": { "@aws-sdk/core": "^3.982.2", "@aws-sdk/credential-provider-node": "^3.973.2", "@aws-sdk/middleware-sdk-ec2": "^3.972.79", "@aws-sdk/types": "^3.975.2", "@smithy/core": "^3.43.2", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.21.0", "tslib": "^2.6.2" } }, "sha512-6D89jBaZzSF/sFdytjDfZmceqFLJRndgi0mmH4Y5f+vWIWvcmND07qydWwTdllP0sdZW4acL82muzcC0WcJ45g=="],
 
-    "@aws-sdk/client-secrets-manager": ["@aws-sdk/client-secrets-manager@3.1193.0", "", { "dependencies": { "@aws-sdk/core": "^3.982.2", "@aws-sdk/credential-provider-node": "^3.973.2", "@aws-sdk/types": "^3.975.2", "@smithy/core": "^3.43.2", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.21.0", "tslib": "^2.6.2" } }, "sha512-nrlxCJN26mIIS4rOFxMo0pYuA/016L9fM+MVFoFyVBd2sSwWTKh/MgQS/GmaPqT8lgqVxhLZJrXWLoapxvHoLA=="],
+    "@aws-sdk/client-secrets-manager": ["@aws-sdk/client-secrets-manager@3.1194.0", "", { "dependencies": { "@aws-sdk/core": "^3.982.2", "@aws-sdk/credential-provider-node": "^3.973.2", "@aws-sdk/types": "^3.975.2", "@smithy/core": "^3.43.2", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.21.0", "tslib": "^2.6.2" } }, "sha512-APsr1SoL9zfCjDe7epLFq1dh7kOFuf2uQ3qO78ZvVdVOMkv+GhKa9yOXbdkzlG+Sv40sTYG5zMfAj/TODTDVig=="],
 
-    "@aws-sdk/client-sts": ["@aws-sdk/client-sts@3.1193.0", "", { "dependencies": { "@aws-sdk/core": "^3.982.2", "@aws-sdk/credential-provider-node": "^3.973.2", "@aws-sdk/signature-v4-multi-region": "^3.996.53", "@aws-sdk/types": "^3.975.2", "@smithy/core": "^3.43.2", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.21.0", "tslib": "^2.6.2" } }, "sha512-D+WukSE4sLIdO7UmrLfQDY5WohkcaTRbqFCJ/mIWBRno46KVuZlAgYmPdwhIRH3nhcL7bcNLSQT9KSW4CeuYcA=="],
+    "@aws-sdk/client-sts": ["@aws-sdk/client-sts@3.1194.0", "", { "dependencies": { "@aws-sdk/core": "^3.982.2", "@aws-sdk/credential-provider-node": "^3.973.2", "@aws-sdk/signature-v4-multi-region": "^3.996.53", "@aws-sdk/types": "^3.975.2", "@smithy/core": "^3.43.2", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.21.0", "tslib": "^2.6.2" } }, "sha512-jHOOE49zNIlidxzqAslcYp3qUkMlNyUDjLglOdpUKrDS7946Ww8aAnsZFGCYz9HNpbd2pH461S67gW1JDJNiYQ=="],
 
     "@aws-sdk/core": ["@aws-sdk/core@3.982.2", "", { "dependencies": { "@aws-sdk/types": "^3.975.2", "@aws-sdk/xml-builder": "^3.972.45", "@aws/lambda-invoke-store": "^0.3.0", "@smithy/core": "^3.43.2", "@smithy/signature-v4": "^5.7.6", "@smithy/types": "^4.21.0", "bowser": "^2.11.0", "tslib": "^2.6.2" } }, "sha512-HfR8wRRXRAXC1/baKX3oLhTd9oky9ZRaDLSRFx8wufNH0eiOgLBbiaaJ6cInbNePQ5Udl4dlP8KqX7f4wScFQg=="],
 
@@ -474,7 +474,7 @@
 
     "jsbn": ["jsbn@0.1.1", "", {}, "sha512-UVU9dibq2JcFWxQPA6KCqj5O42VOmAY3zQUfEKxU0KpTGXwNoCjkX1e13eHNvw/xPynt6pU0rZ1htjWTNTSXsg=="],
 
-    "jsii": ["jsii@7.1.0", "", { "dependencies": { "@jsii/check-node": "1.143.0", "@jsii/spec": "1.143.0", "@microsoft/tsdoc": "^0.17.1", "@typescript/native": "npm:typescript@7.1.2", "case": "^1.6.3", "chalk": "^4", "fast-deep-equal": "^3.1.3", "log4js": "^6.9.1", "semver": "^7.8.6", "semver-intersect": "^1.5.0", "spdx-license-list": "^6.12.0", "yargs": "^17.7.3" }, "bin": { "jsii": "bin/jsii" } }, "sha512-PvTzC5qKvxM6F4Yb8Yvhead+ZKuxeNcF1XrVolKg9cuGHn8NciI9QC7CfWt6PdEsRrfpOdAVgQo37qspp5WCFg=="],
+    "jsii": ["jsii@7.1.1", "", { "dependencies": { "@jsii/check-node": "1.143.0", "@jsii/spec": "1.143.0", "@microsoft/tsdoc": "^0.17.1", "@typescript/native": "npm:typescript@7.1.2", "case": "^1.6.3", "chalk": "^4", "fast-deep-equal": "^3.1.3", "log4js": "^6.9.1", "semver": "^7.8.6", "semver-intersect": "^1.5.0", "spdx-license-list": "^6.12.0", "yargs": "^17.7.3" }, "bin": { "jsii": "bin/jsii" } }, "sha512-Me5MqYMdJFYD/v8hLT7FWs2FRir8mj3XHhr/wx0O8ngfoBcCRyKOOTbiv8yeOKYLkOS3EYDZF7XctbN7jSXmbQ=="],
 
     "jsii-pacmak": ["jsii-pacmak@1.144.0", "", { "dependencies": { "@jsii/check-node": "1.144.0", "@jsii/spec": "1.144.0", "clone": "^2.1.2", "codemaker": "^1.144.0", "commonmark": "^0.31.2", "escape-string-regexp": "^4.0.0", "fs-extra": "^10.1.0", "jsii-reflect": "^1.144.0", "semver": "^7.8.6", "spdx-license-list": "^6.12.0", "xmlbuilder": "^15.1.1", "yargs": "^17.7.3" }, "peerDependencies": { "jsii-rosetta": ">=5.9.0" }, "bin": { "jsii-pacmak": "bin/jsii-pacmak" } }, "sha512-w5wigkNwS0+Oa1FANEoCXNh7nsuqEulczwPRxSNL8WpjRFPGYJ87aKo4VrtSafydyR4rkc3KAu0lhnK4Ur2pcA=="],
 
