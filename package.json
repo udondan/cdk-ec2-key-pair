@@ -79,8 +79,8 @@
     "@aws-sdk/client-sts": "3.1194.0",
     "@types/node": "26.6.12",
     "@types/sshpk": "1.17.5",
-    "@typescript-eslint/eslint-plugin": "8.76.0",
-    "@typescript-eslint/parser": "8.76.0",
+    "@typescript-eslint/eslint-plugin": "8.77.0",
+    "@typescript-eslint/parser": "8.77.0",
     "@vitest/coverage-v8": "5.1.2",
     "aws-cdk-lib": "2.279.0",
     "aws-cloudformation-custom-resource": "5.1.6",
@@ -94,7 +94,7 @@
     "publib": "0.3.20",
     "sshpk": "1.18.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
