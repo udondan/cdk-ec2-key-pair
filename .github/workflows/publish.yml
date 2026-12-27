@@ -106,7 +106,7 @@ jobs:
           fetch-depth: 0 # lambda/build takes the time of the last commit of the Lambda
 
       - name: Set up Node.js and Bun
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           install_args: node bun # versions from mise.toml
           cache: false # no cache restored from another run in the publish job
@@ -158,7 +158,7 @@ jobs:
           ref: ${{ inputs.tag }}
 
       - name: Set up Node.js
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           install_args: node # version from mise.toml
           cache: false # no cache restored from another run in the publish job
