@@ -82,7 +82,7 @@
     "@typescript-eslint/eslint-plugin": "8.79.0",
     "@typescript-eslint/parser": "8.79.0",
     "@vitest/coverage-v8": "5.1.2",
-    "aws-cdk-lib": "2.280.0",
+    "aws-cdk-lib": "2.280.1",
     "aws-cloudformation-custom-resource": "5.1.6",
     "constructs": "10.8.1",
     "eslint": "10.17.0",
